@@ -64,9 +64,7 @@ impl TokenDb {
         reader.read_exact(&mut magic)?;
 
         if &magic != MAGIC {
-            return Err(Error::InvalidFormat(
-                "missing or unsupported format header",
-            ));
+            return Err(Error::InvalidFormat("missing or unsupported format header"));
         }
 
         let entry_count = read_u64(&mut reader)?;

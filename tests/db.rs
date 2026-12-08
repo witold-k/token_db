@@ -36,7 +36,10 @@ fn iteration_is_in_id_order() {
     db.insert("b").unwrap();
     db.insert("c").unwrap();
 
-    let tokens: Vec<_> = db.iter().map(|(id, entry)| (id.get(), entry.text())).collect();
+    let tokens: Vec<_> = db
+        .iter()
+        .map(|(id, entry)| (id.get(), entry.text()))
+        .collect();
     assert_eq!(tokens, vec![(0, "a"), (1, "b"), (2, "c")]);
 }
 

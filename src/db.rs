@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Witold Kaminski
 
-use std::sync::Arc;
-use rustc_hash::FxHashMap;
 use crate::{Error, Result};
+use rustc_hash::FxHashMap;
+use std::sync::Arc;
 
 /// Stable zero-based index assigned to a token.
-#[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, serde::Deserialize, serde::Serialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, serde::Deserialize, serde::Serialize,
+)]
 #[serde(transparent)]
 pub struct TokenId(u32);
 
@@ -18,7 +20,9 @@ impl TokenId {
     }
 
     pub(crate) fn from_index(index: usize) -> Result<Self> {
-        u32::try_from(index).map(Self).map_err(|_| Error::TooManyTokens)
+        u32::try_from(index)
+            .map(Self)
+            .map_err(|_| Error::TooManyTokens)
     }
 
     pub(crate) const fn index(self) -> usize {
@@ -177,7 +181,9 @@ impl TokenDb {
 
         for (position, entry) in entries.iter().enumerate() {
             if entry.count == 0 {
-                return Err(Error::InvalidFormat("token count must be greater than zero"));
+                return Err(Error::InvalidFormat(
+                    "token count must be greater than zero",
+                ));
             }
 
             let id = TokenId::from_index(position)?;
@@ -189,4 +195,3 @@ impl TokenDb {
         Ok(Self { entries, index })
     }
 }
-
